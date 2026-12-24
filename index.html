@@ -787,14 +787,7 @@
             <input id="mealGalleryInput" type="file" accept="image/*" class="hidden" />
           </div>
 
-          <div class="space-y-2">
-            <label for="mealPresetSelect" id="lblMealPreset" class="block text-xs font-medium text-[var(--muted-foreground)]"></label>
-            <select id="mealPresetSelect"
-              class="w-full px-3 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] cursor-pointer"></select>
-          </div>
-
-          <button type="button" id="analyzeMealBtn"
-            class="w-full py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90 transition cursor-pointer"></button>
+          <p id="lblAutoScanHint" class="text-[11px] text-center text-[var(--muted-foreground)]"></p>
 
           <div id="mealAnalyzingSpinner" class="hidden py-4 flex flex-col items-center gap-2 text-center">
             <div class="w-7 h-7 spinner"></div>
@@ -1019,6 +1012,39 @@
               <span id="lblNavStyleDynamic"></span>
             </button>
           </div>
+        </div>
+
+        <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-center text-[var(--primary)] shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+            </div>
+            <div class="min-w-0">
+              <h2 id="lblSetApiTitle" class="text-sm font-bold text-[var(--foreground)]"></h2>
+              <p id="lblSetApiSub" class="text-xs text-[var(--muted-foreground)] mt-0.5"></p>
+            </div>
+          </div>
+
+          <form id="settingsApiKeyForm" class="space-y-2.5">
+            <input id="settingsApiKeyInput" type="password" dir="ltr" placeholder="AIza..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm font-mono text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            <div>
+              <label for="settingsGeminiModelSelect" id="lblSetGeminiModel" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1"></label>
+              <select id="settingsGeminiModelSelect" dir="ltr"
+                class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-mono text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] cursor-pointer">
+                <option value="auto">Auto (3.5 → 2.5 → 2.0)</option>
+                <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+                <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+                <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+              </select>
+            </div>
+            <div class="flex gap-2">
+              <button type="submit" id="saveApiKeyBtn"
+                class="flex-1 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer"></button>
+              <button type="button" id="clearApiKeyBtn"
+                class="px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-semibold text-[var(--error)] hover:opacity-85 transition cursor-pointer shrink-0"></button>
+            </div>
+          </form>
         </div>
       </section>
     </main>
@@ -1272,6 +1298,13 @@
           setThemeSub: "اختار الوضع المريح لعينك",
           setNavTitle: "شكل شريط التنقل",
           setNavSub: "اختار بين الشريط الكلاسيك الثابت أو شريط الدايناميك",
+          setApiTitle: "مفتاح Gemini API (لتحليل الصور)",
+          setApiSub: "يتحفظ محلياً على جهازك فقط لتفعيل التعرّف الحقيقي على الوجبات بالكاميرا",
+          setGeminiModel: "نسخة Gemini المستخدمة (أو تجربة تلقائية)",
+          saveApiKey: "حفظ المفتاح",
+          clearApiKey: "مسح",
+          apiKeySaved: "تم حفظ مفتاح الـ API بنجاح",
+          apiKeyCleared: "تم مسح مفتاح الـ API",
           navClassic: "كلاسيك",
           navDynamic: "دايناميك",
           toastNavClassic: "تم تفعيل الشريط الكلاسيك",
@@ -1326,11 +1359,11 @@
           sumFat: "دهون",
           sumFiber: "ألياف",
           scanMealTitle: "تحليل وجبة جديدة",
-          scanDemoBadge: "تحليل AI تجريبي",
-          cameraEmpty: "صوّر الوجبة بالكاميرا أو اختار صورة من جهازك",
+          scanDemoBadge: "تحليل تلقائي بالكاميرا",
+          cameraEmpty: "صوّر الوجبة وهيتعرف عليها ويحسبها فوراً تلقائياً",
           takePhoto: "تصوير بالكاميرا",
           pickGallery: "من المعرض",
-          mealPresetLbl: "تقدير نوع الوجبة (للمحاكاة الدقيقة)",
+          autoScanHint: "بمجرد التقاط الصورة أو اختيارها هيتم التعرف على الوجبة وحساب السعرات والماكروز تلقائياً (أضف مفتاح Gemini API في الإعدادات لتحليل حقيقي بالذكاء الاصطناعي).",
           analyzeBtn: "تحليل وحساب السعرات",
           analyzing: "جاري تحليل الصورة وحساب الماكروز...",
           timingLbl: "أفضل توقيت:",
@@ -1501,6 +1534,13 @@
           setThemeSub: "Pick the theme that suits you best",
           setNavTitle: "Navigation Bar Style",
           setNavSub: "Switch between Classic bottom bar and Dynamic Island",
+          setApiTitle: "Gemini API Key (Vision)",
+          setApiSub: "Stored locally on your device only for live meal photo recognition",
+          setGeminiModel: "Gemini Model (or Auto Fallback)",
+          saveApiKey: "Save Key",
+          clearApiKey: "Clear",
+          apiKeySaved: "API key saved successfully",
+          apiKeyCleared: "API key cleared",
           navClassic: "Classic",
           navDynamic: "Dynamic",
           toastNavClassic: "Switched to Classic bar",
@@ -1555,11 +1595,11 @@
           sumFat: "Fat",
           sumFiber: "Fiber",
           scanMealTitle: "Analyze New Meal",
-          scanDemoBadge: "Mock AI Vision",
-          cameraEmpty: "Snap a meal photo or upload from your device",
+          scanDemoBadge: "Auto Camera Scan",
+          cameraEmpty: "Snap a meal photo for instant automatic detection & macros",
           takePhoto: "Open Camera",
           pickGallery: "From Gallery",
-          mealPresetLbl: "Meal estimate type (for accurate demo analysis)",
+          autoScanHint: "Once you take or pick a photo, the meal is detected and calculated automatically (add a Gemini API key in Settings for live AI vision).",
           analyzeBtn: "Analyze & Calculate Macros",
           analyzing: "Analyzing image & calculating macros...",
           timingLbl: "Best timing:",
@@ -1844,13 +1884,15 @@
                   theme: (parsed.settings?.theme === "light" || parsed.settings?.theme === "dark")
                     ? parsed.settings.theme
                     : detectInitialTheme(),
-                  navStyle: parsed.settings?.navStyle === "classic" ? "classic" : "dynamic"
+                  navStyle: parsed.settings?.navStyle === "classic" ? "classic" : "dynamic",
+                  apiKey: parsed.settings?.apiKey || "",
+                  geminiModel: parsed.settings?.geminiModel || "auto"
                 }
               };
             }
           }
         } catch (err) { /* ignore */ }
-        return { users: [], currentUserId: null, settings: { lang: "ar", theme: detectInitialTheme(), navStyle: "dynamic" } };
+        return { users: [], currentUserId: null, settings: { lang: "ar", theme: detectInitialTheme(), navStyle: "dynamic", apiKey: "", geminiModel: "auto" } };
       }
 
       function saveStore() {
@@ -2173,16 +2215,7 @@
       }
 
       function populateMealPresets() {
-        const sel = document.getElementById("mealPresetSelect");
-        const val = sel.value || MEAL_PRESETS[0].id;
-        sel.innerHTML = "";
-        MEAL_PRESETS.forEach(p => {
-          const opt = document.createElement("option");
-          opt.value = p.id;
-          opt.textContent = (lang() === "en" ? p.enName : p.arName) + ` (${p.kcal} kcal)`;
-          sel.appendChild(opt);
-        });
-        sel.value = val;
+        // Removed dropdown options for instant automatic camera detection
       }
 
       function getViewTitle(tab) {
@@ -2318,9 +2351,8 @@
         document.getElementById("lblCameraEmptyText").textContent = tx.cameraEmpty;
         document.getElementById("lblTakePhotoBtn").textContent = tx.takePhoto;
         document.getElementById("lblPickGalleryBtn").textContent = tx.pickGallery;
-        document.getElementById("lblMealPreset").textContent = tx.mealPresetLbl;
-        populateMealPresets();
-        document.getElementById("analyzeMealBtn").textContent = tx.analyzeBtn;
+        const autoHint = document.getElementById("lblAutoScanHint");
+        if (autoHint) autoHint.textContent = tx.autoScanHint;
         document.getElementById("lblMealAnalyzing").textContent = tx.analyzing;
         document.getElementById("lblMealLogTitle").textContent = tx.mealLogTitle;
         document.getElementById("clearMealLogBtn").textContent = tx.clearLog;
@@ -2367,6 +2399,12 @@
         document.getElementById("lblSetNavSub").textContent = tx.setNavSub;
         document.getElementById("lblNavStyleClassic").textContent = tx.navClassic;
         document.getElementById("lblNavStyleDynamic").textContent = tx.navDynamic;
+        document.getElementById("lblSetApiTitle").textContent = tx.setApiTitle;
+        document.getElementById("lblSetApiSub").textContent = tx.setApiSub;
+        const lblModel = document.getElementById("lblSetGeminiModel");
+        if (lblModel) lblModel.textContent = tx.setGeminiModel;
+        document.getElementById("saveApiKeyBtn").textContent = tx.saveApiKey;
+        document.getElementById("clearApiKeyBtn").textContent = tx.clearApiKey;
 
         document.querySelectorAll(".lang-btn").forEach(btn => {
           const active = btn.dataset.lang === L;
@@ -3171,16 +3209,159 @@
 
       document.getElementById("toggleApiJsonBtn").addEventListener("click", () => document.getElementById("apiJsonBox").classList.toggle("hidden"));
 
-      // ===== CALORIES / MEAL SCANNER =====
+      // ===== CALORIES / MEAL SCANNER (LIVE GEMINI VISION ONLY) =====
+      function showMealErrorCard(container, message) {
+        container.innerHTML = "";
+        const p = document.createElement("p");
+        p.className = "text-xs font-semibold text-[var(--error)] leading-relaxed";
+        p.textContent = message;
+        container.appendChild(p);
+      }
+
+      async function detectMealWithGemini(dataUrl, apiKey) {
+        const match = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+        if (!match) throw new Error("INVALID_IMAGE");
+        const mimeType = match[1];
+        const base64Data = match[2];
+        const isEn = lang() === "en";
+
+        const prompt = isEn
+          ? 'Look strictly at this image and identify the actual food/meal visible. Do NOT use any preset list. Return ONLY a valid JSON object with keys: "arName", "enName", "kcal" (number), "protein" (number), "carbs" (number), "fat" (number), "fiber" (number), "arTiming", "enTiming", "arFit", "enFit", "arPortion", "enPortion", "arTip", "enTip".'
+          : 'انظر إلى هذه الصورة فقط وحدد الأكلة الفعلية الظاهرة فيها بدون أي قوائم جاهزة أو افتراضية. أرجع JSON فقط بالمفاتيح: "arName", "enName", "kcal" (رقم), "protein" (رقم), "carbs" (رقم), "fat" (رقم), "fiber" (رقم), "arTiming", "enTiming", "arFit", "enFit", "arPortion", "enPortion", "arTip", "enTip".';
+
+        const preferredModel = (store.settings.geminiModel || "auto").trim();
+        const defaultCandidates = ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash"];
+        const candidates = preferredModel === "auto"
+          ? defaultCandidates
+          : [preferredModel, ...defaultCandidates.filter(m => m !== preferredModel)];
+
+        let data = null;
+        let lastError = null;
+        for (const model of candidates) {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const resp = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                  { text: prompt },
+                  { inline_data: { mime_type: mimeType, data: base64Data } }
+                ]
+              }],
+              generationConfig: { responseMimeType: "application/json" }
+            })
+          });
+
+          try { data = await resp.json(); } catch (_) { data = null; }
+
+          if (resp.ok) {
+            lastError = null;
+            break;
+          }
+
+          const apiMsg = data?.error?.message || `HTTP ${resp.status}`;
+          lastError = new Error(`[${model}] ${apiMsg}`);
+          const lower = apiMsg.toLowerCase();
+          const canRetry = preferredModel === "auto" && (resp.status === 404 || lower.includes("no longer available") || lower.includes("not found") || lower.includes("not supported"));
+          if (!canRetry) throw lastError;
+        }
+        if (lastError) throw lastError;
+
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        if (!text) throw new Error("EMPTY_RESPONSE");
+
+        let parsed;
+        try {
+          parsed = JSON.parse(text);
+        } catch (_) {
+          const cleaned = text.replace(/```json|```/gi, "").trim();
+          parsed = JSON.parse(cleaned);
+        }
+
+        return {
+          id: "gemini_" + Date.now(),
+          arName: parsed.arName || parsed.enName || "أكلة مكتشفة",
+          enName: parsed.enName || parsed.arName || "Detected Meal",
+          kcal: Number(parsed.kcal) || 0,
+          protein: Number(parsed.protein) || 0,
+          carbs: Number(parsed.carbs) || 0,
+          fat: Number(parsed.fat) || 0,
+          fiber: Number(parsed.fiber) || 0,
+          arTiming: parsed.arTiming || "حسب احتياجك اليومي",
+          enTiming: parsed.enTiming || "Fits your daily target",
+          arFit: parsed.arFit || "مبني على تحليل الصورة",
+          enFit: parsed.enFit || "Based on photo analysis",
+          arPortion: parsed.arPortion || "الكمية الظاهرة في الصورة",
+          enPortion: parsed.enPortion || "Portion shown in photo",
+          arTip: parsed.arTip || "اشرب مياه كفاية مع الوجبة",
+          enTip: parsed.enTip || "Stay hydrated with your meal"
+        };
+      }
+
       function handleMealPhotoInput(e) {
+        const user = getCurrentUser();
         const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        compressImageFile(file, 360, (dataUrl) => {
+        if (!file || !user) return;
+        e.target.value = "";
+
+        const apiKey = (store.settings.apiKey || "").trim();
+        const resCard = document.getElementById("mealResultCard");
+        const spin = document.getElementById("mealAnalyzingSpinner");
+
+        compressImageFile(file, 768, async (dataUrl) => {
           pendingMealPhoto = dataUrl;
           const img = document.getElementById("mealPreviewImg");
           img.src = dataUrl;
           img.classList.remove("hidden");
           document.getElementById("mealPreviewEmpty").classList.add("hidden");
+
+          resCard.classList.add("hidden");
+          if (!apiKey) {
+            spin.classList.add("hidden");
+            const msg = lang() === "en"
+              ? "Please add your Gemini API key in Settings first so the camera can send the meal directly to Gemini."
+              : "لازم تضيف مفتاح Gemini API الأول من الإعدادات عشان الكاميرا تبعت الأكلة لـ Gemini مباشرة (بدون أي أكلات مسجلة).";
+            showMealErrorCard(resCard, msg);
+            resCard.classList.remove("hidden");
+            showToast(msg);
+            return;
+          }
+
+          spin.classList.remove("hidden");
+          try {
+            const detected = await detectMealWithGemini(dataUrl, apiKey);
+            spin.classList.add("hidden");
+            renderMealAdviceCard(resCard, detected);
+            resCard.classList.remove("hidden");
+
+            if (!Array.isArray(user.meals)) user.meals = [];
+            user.meals.unshift({
+              id: "m_" + Date.now(),
+              presetId: detected.id,
+              arName: detected.arName,
+              enName: detected.enName,
+              arTiming: detected.arTiming,
+              enTiming: detected.enTiming,
+              photo: dataUrl,
+              kcal: detected.kcal,
+              protein: detected.protein,
+              carbs: detected.carbs,
+              fat: detected.fat,
+              fiber: detected.fiber,
+              createdAt: new Date().toISOString()
+            });
+            pendingMealPhoto = "";
+            saveStore();
+            renderCalories();
+            showToast(t().mealSaved);
+          } catch (err) {
+            spin.classList.add("hidden");
+            const errText = (lang() === "en" ? "Gemini vision failed: " : "تعذر تحليل الصورة من Gemini: ") + (err && err.message ? err.message : "Unknown error");
+            showMealErrorCard(resCard, errText);
+            resCard.classList.remove("hidden");
+            showToast(errText);
+          }
         });
       }
 
@@ -3236,43 +3417,6 @@
         });
         container.appendChild(info);
       }
-
-      document.getElementById("analyzeMealBtn").addEventListener("click", () => {
-        const user = getCurrentUser();
-        if (!user) return;
-        const presetId = document.getElementById("mealPresetSelect").value;
-        const preset = MEAL_PRESETS.find(p => p.id === presetId) || MEAL_PRESETS[0];
-
-        const spin = document.getElementById("mealAnalyzingSpinner");
-        const resCard = document.getElementById("mealResultCard");
-        resCard.classList.add("hidden");
-        spin.classList.remove("hidden");
-
-        setTimeout(() => {
-          spin.classList.add("hidden");
-          renderMealAdviceCard(resCard, preset);
-          resCard.classList.remove("hidden");
-
-          if (!Array.isArray(user.meals)) user.meals = [];
-          user.meals.unshift({
-            id: "m_" + Date.now(),
-            presetId: preset.id,
-            photo: pendingMealPhoto || "",
-            kcal: preset.kcal,
-            protein: preset.protein,
-            carbs: preset.carbs,
-            fat: preset.fat,
-            fiber: preset.fiber,
-            createdAt: new Date().toISOString()
-          });
-          pendingMealPhoto = "";
-          document.getElementById("mealPreviewImg").classList.add("hidden");
-          document.getElementById("mealPreviewEmpty").classList.remove("hidden");
-          saveStore();
-          renderCalories();
-          showToast(t().mealSaved);
-        }, 700);
-      });
 
       function renderCalories() {
         const user = getCurrentUser();
@@ -3337,7 +3481,7 @@
         emptyEl.classList.add("hidden");
 
         meals.forEach(meal => {
-          const preset = MEAL_PRESETS.find(p => p.id === meal.presetId) || MEAL_PRESETS[0];
+          const preset = { arName: "وجبة", enName: "Meal", arTiming: "", enTiming: "" };
           const card = document.createElement("div");
           card.className = "rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3 flex items-start gap-3";
 
@@ -3357,7 +3501,7 @@
           body.className = "flex-1 min-w-0 space-y-1";
           const title = document.createElement("p");
           title.className = "text-xs font-bold text-[var(--foreground)] truncate";
-          title.textContent = lang() === "en" ? preset.enName : preset.arName;
+          title.textContent = (lang() === "en" ? (meal.enName || preset.enName) : (meal.arName || preset.arName));
 
           const macros = document.createElement("p");
           macros.className = "text-xs text-[var(--muted-foreground)] tabular-nums";
@@ -3365,7 +3509,7 @@
 
           const tip = document.createElement("p");
           tip.className = "text-xs text-[var(--foreground)] opacity-85 line-clamp-2";
-          tip.textContent = lang() === "en" ? preset.enTiming : preset.arTiming;
+          tip.textContent = (lang() === "en" ? (meal.enTiming || preset.enTiming) : (meal.arTiming || preset.arTiming));
 
           body.appendChild(title); body.appendChild(macros); body.appendChild(tip);
 
@@ -3547,8 +3691,28 @@
         const user = getCurrentUser();
         if (!user) return;
         document.getElementById("settingsCustomIdInput").value = user.customId || "";
+        const apiInput = document.getElementById("settingsApiKeyInput");
+        if (apiInput) apiInput.value = store.settings.apiKey || "";
+        const modelSel = document.getElementById("settingsGeminiModelSelect");
+        if (modelSel) modelSel.value = store.settings.geminiModel || "auto";
         applyNavStyleButtons();
       }
+
+      document.getElementById("settingsApiKeyForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        store.settings.apiKey = document.getElementById("settingsApiKeyInput").value.trim();
+        const modelSel = document.getElementById("settingsGeminiModelSelect");
+        store.settings.geminiModel = modelSel ? modelSel.value : "auto";
+        saveStore();
+        showToast(t().apiKeySaved);
+      });
+
+      document.getElementById("clearApiKeyBtn").addEventListener("click", () => {
+        store.settings.apiKey = "";
+        document.getElementById("settingsApiKeyInput").value = "";
+        saveStore();
+        showToast(t().apiKeyCleared);
+      });
 
       document.getElementById("settingsIdForm").addEventListener("submit", (e) => {
         e.preventDefault();
